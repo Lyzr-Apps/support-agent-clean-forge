@@ -1,0 +1,58 @@
+{
+  "workflow_name": "Customer Support Agent Chatbot",
+  "description": "Single-agent customer support chatbot that answers queries from website knowledge base",
+  "nodes": [
+    {
+      "id": "user_input_node",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 150
+      }
+    },
+    {
+      "id": "support_agent_node",
+      "type": "Agent",
+      "label": "Customer Support Agent",
+      "nodeCategory": "agent",
+      "agent_id": "695e0a1f32e7bb62a51c8175",
+      "agent_name": "Customer Support Agent",
+      "position": {
+        "x": 400,
+        "y": 150
+      }
+    },
+    {
+      "id": "response_output_node",
+      "type": "Output",
+      "label": "Response",
+      "nodeCategory": "end",
+      "position": {
+        "x": 700,
+        "y": 150
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_input_node",
+      "target": "support_agent_node",
+      "label": "Query"
+    },
+    {
+      "source": "support_agent_node",
+      "target": "response_output_node",
+      "label": "Support Response"
+    }
+  ],
+  "metadata": {
+    "created_at": "2025-01-07",
+    "agent_count": 1,
+    "workflow_type": "single_agent",
+    "has_knowledge_base": true,
+    "rag_id": "695e0a181fd00875a2eb6b30",
+    "rag_name": "websiteknowledgebases3f9"
+  }
+}
